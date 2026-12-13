@@ -8,7 +8,39 @@
 
   var board = document.getElementById("snake-board");
   if (board) {
-    var SIZE = 21;
+    /* The real toy draws on the 25×25 Glyph Matrix: a round field of LEDs, with a
+       dim wall ring around a 17×17 play area (SnakeToyService: MAX_PLAY_AREA_SIZE 17). */
+    var SIZE = 25;
+    var WALL_MIN = 4;
+    var WALL_MAX = 20;
+    var MASK = [
+      ".........#######.........",
+      ".......###########.......",
+      ".....###############.....",
+      "....#################....",
+      "...###################...",
+      "..#####################..",
+      "..#####################..",
+      ".#######################.",
+      ".#######################.",
+      "#########################",
+      "#########################",
+      "#########################",
+      "#########################",
+      "#########################",
+      "#########################",
+      "#########################",
+      "#########################",
+      ".#######################.",
+      ".#######################.",
+      "..#####################..",
+      "..#####################..",
+      "...###################...",
+      "....#################....",
+      ".....###############.....",
+      ".......###########.......",
+      ".........#######........."
+    ].join("");
     var CELLS = SIZE * SIZE;
     var cells = [];
     var wrap = document.getElementById("snake-wrap");
@@ -20,6 +52,7 @@
     for (var i = 0; i < CELLS; i += 1) {
       var cell = document.createElement("span");
       cells.push(cell);
+      if (MASK.charAt(i) === ".") cell.className = "off";
       board.appendChild(cell);
     }
 
@@ -27,9 +60,15 @@
     var best = Number(window.localStorage.getItem("glyph-lab-snake-best") || 0);
     bestEl.textContent = best;
 
+    function inside(spot) {
+      var sx = spot % SIZE;
+      var sy = Math.floor(spot / SIZE);
+      return sx > WALL_MIN && sx < WALL_MAX && sy > WALL_MIN && sy < WALL_MAX;
+    }
+
     function randomFood() {
       var spot = Math.floor(Math.random() * CELLS);
-      while (snake.indexOf(spot) !== -1) {
+      while (snake.indexOf(spot) !== -1 || !inside(spot)) {
         spot = Math.floor(Math.random() * CELLS);
       }
       return spot;
@@ -37,7 +76,10 @@
 
     function paint() {
       for (var j = 0; j < cells.length; j += 1) {
-        cells[j].className = "";
+        var jx = j % SIZE;
+        var jy = Math.floor(j / SIZE);
+        var ring = jx === WALL_MIN || jx === WALL_MAX || jy === WALL_MIN || jy === WALL_MAX;
+        cells[j].className = MASK.charAt(j) === "." ? "off" : ring ? "wall" : "";
       }
       cells[food].className = "food";
       for (var k = 0; k < snake.length; k += 1) {
@@ -46,7 +88,7 @@
     }
 
     function reset() {
-      snake = [220, 219, 218];
+      snake = [12 * SIZE + 13, 12 * SIZE + 12, 12 * SIZE + 11];
       dir = 1;
       nextDir = 1;
       food = randomFood();
@@ -75,7 +117,7 @@
       else if (dir === SIZE) y += 1;
       else if (dir === -SIZE) y -= 1;
 
-      if (x < 0 || x >= SIZE || y < 0 || y >= SIZE) {
+      if (x <= WALL_MIN || x >= WALL_MAX || y <= WALL_MIN || y >= WALL_MAX) {
         stop("Hit the edge. Score " + score + ".");
         return;
       }
@@ -197,12 +239,18 @@
       }
     }
 
+    function minutesLabel(minutes) {
+      return minutes === 0 ? "Infinity" : minutes + (minutes === 1 ? " Minute" : " Minutes");
+    }
+
     function selectedMinutes() {
       return Number(caffeinateBtn.getAttribute("data-minutes")) || 1;
     }
 
     function draw() {
-      timeEl.textContent = clock(remaining);
+      var total = selectedMinutes() * 60 || 1;
+      timeEl.textContent = cafeTimer ? minutesLabel(selectedMinutes()) : "OFF";
+      caffeine.style.setProperty("--fill", (cafeTimer ? (selectedMinutes() === 0 ? 100 : Math.max(0, remaining / total) * 100) : 0) + "%");
       if (cafeTimer) {
         caffeine.classList.add("on");
         caffeine.classList.remove("idle");
@@ -222,6 +270,13 @@
       cafeStatus.textContent = "Off";
     }
 
+    function stopCafeTimer() {
+      window.clearInterval(cafeTimer);
+      cafeTimer = null;
+      releaseWakeLock();
+      caffeinateBtn.textContent = "Caffeinate";
+    }
+
     caffeinateBtn.addEventListener("click", function () {
       if (cafeTimer) {
         stopCaffeine();
@@ -236,8 +291,10 @@
       }
       cafeTimer = window.setInterval(function () {
         remaining -= 1;
-        if (remaining <= 0) {
-          stopCaffeine();
+        if (remaining <= 0 && selectedMinutes() > 0) {
+          stopCafeTimer();
+          cafeStatus.textContent = "Done";
+          draw();
           cafeStatus.textContent = "Done";
           return;
         }
@@ -310,6 +367,7 @@
       recorder.stop();
       talk.classList.remove("recording");
       talk.setAttribute("aria-pressed", "false");
+      document.querySelector(".walkie-foot").textContent = "standby";
     }
 
     function beginTalk() {
@@ -341,6 +399,7 @@
         recorder.start();
         talk.classList.add("recording");
         talk.setAttribute("aria-pressed", "true");
+        document.querySelector(".walkie-foot").textContent = "recording";
         talkStatus.textContent = "Recording. Let go to send.";
       }).catch(function () {
         talkStatus.textContent = "Microphone blocked. Allow it in the address bar and try again.";

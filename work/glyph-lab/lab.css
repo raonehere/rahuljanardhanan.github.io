@@ -56,49 +56,63 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Glyph Snake */
+/* Values below come from the Glyph Lab app itself: widget_colors.xml, dimens.xml and
+   the app's own widget previews. Dark palette (values-night), the one the app previews use. */
 
-.snake-wrap {
-  display: flex;
-  gap: 24px;
-  align-items: flex-start;
-  flex-wrap: wrap;
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/JetBrainsMono-Regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
 }
 
+/* Glyph Snake: the 25×25 Glyph Matrix, a round field of square LEDs. */
+
 .matrix {
+  --led: 9px;
+  --gap: 3px;
   display: grid;
-  grid-template-columns: repeat(21, 1fr);
-  gap: 2px;
-  width: min(100%, 294px);
-  padding: 8px;
+  grid-template-columns: repeat(25, var(--led));
+  grid-auto-rows: var(--led);
+  gap: var(--gap);
+  width: max-content;
+  max-width: 100%;
+  padding: calc(var(--led) + var(--gap));
   background: #000000;
-  border: 1px solid #1f1f1f;
+  border: 0;
   touch-action: none;
 }
 
 .matrix span {
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
-  background: #232323;
+  border-radius: 2px;
+  background: transparent; /* LEDs outside the wall stay off */
+}
+
+.matrix span.off {
+  visibility: hidden;
+}
+
+.matrix span.wall {
+  background: #1c1c1c; /* wall ring, brightness 30 of 255 */
 }
 
 .matrix span.on {
-  background: #f5f5f5;
+  background: #ffffff;
 }
 
 .matrix span.head {
   background: #ffffff;
-  box-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
 }
 
 .matrix span.food {
-  background: #ffd600;
-  box-shadow: 0 0 6px rgba(255, 214, 0, 0.45);
+  background: #ffffff;
 }
 
 .snake-side {
   display: flex;
+  flex: 0 0 auto;
   flex-direction: column;
+  align-items: flex-start;
   gap: 14px;
   min-width: 140px;
 }
@@ -188,60 +202,104 @@
   cursor: default;
 }
 
-/* Caffeinate */
+/* Caffeinate: 166×72 pill and 72×72 circle. Red fill drains right to left as time runs out. */
 
 .caffeine-stage {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 150px;
+  min-height: 168px;
   background: #000000;
-  border: 1px solid #1f1f1f;
+  border: 0;
 }
 
 .caffeine {
+  --fill: 0%;
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 4px;
-  background: #2a2a2a;
-  color: #f5f5f5;
+  background: #1b1b1b;
+  color: #ffffff;
+  font-family: Roboto, Inter, system-ui, sans-serif;
+  font-size: 9px;
+  line-height: 1;
   transition: width 0.25s ease, height 0.25s ease, border-radius 0.25s ease;
 }
 
+.caffeine::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--fill);
+  background: #d71921;
+  transition: width 0.9s linear;
+}
+
+.caffeine > * {
+  position: relative;
+}
+
 .caffeine.circle {
-  width: 88px;
-  height: 88px;
+  width: 144px;
+  height: 144px;
   border-radius: 50%;
+  justify-content: center;
 }
 
 .caffeine.pill {
-  width: 208px;
-  height: 88px;
-  border-radius: 999px;
+  width: 332px;
+  height: 144px;
+  border-radius: 72px;
+  padding-left: 58px;
+}
+
+.caffeine .cup {
+  display: block;
+  width: 44px;
+  height: 44px;
+  background: currentColor;
+  -webkit-mask: url("cup.png") center / contain no-repeat;
+  mask: url("cup.png") center / contain no-repeat;
+}
+
+.caffeine.pill .cup {
+  display: none;
+}
+
+.caffeine .bar {
+  display: none;
+  width: 2px;
+  height: 44px;
+  margin-right: 20px;
+  background: #e4848b;
+}
+
+.caffeine.pill .bar {
+  display: block;
+}
+
+.caffeine.pill.idle .bar {
+  background: #4a4a4b;
 }
 
 .caffeine .time {
-  font-size: 20px;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.1;
+  white-space: nowrap;
 }
 
-.caffeine .label {
-  color: #898989;
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.caffeine.circle .time {
+  display: none;
 }
 
-.caffeine.on {
-  background: #ffd600;
-  color: #000000;
+.caffeine.pill .time {
+  flex: 1;
+  text-align: center;
+  padding-right: 30px;
 }
 
-.caffeine.on .label {
-  color: #4a3d00;
+.caffeine.pill .label,
+.caffeine.circle .label {
+  display: none;
 }
 
 .caffeine-controls {
@@ -272,65 +330,118 @@
   color: #ffffff;
 }
 
-/* Walkie Talkie */
+/* Walkie Talkie: 2×2 widget, same structure as widget_walkie.xml. */
 
 .walkie-stage {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 150px;
+  min-height: 331px;
   background: #000000;
-  border: 1px solid #1f1f1f;
+  border: 0;
 }
 
 .walkie-widget {
-  width: 190px;
-  padding: 12px;
-  border-radius: 18px;
-  background: #2a2a2a;
+  --u: 1.8px; /* 1dp of the app's 166dp design */
+  position: relative;
+  width: calc(166 * var(--u));
+  height: calc(166 * var(--u));
+  border-radius: calc(20 * var(--u));
+  background: #1b1b1b;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  color: #d9d9d9;
+}
+
+.walkie-screen {
+  position: absolute;
+  top: calc(12 * var(--u));
+  left: calc(12 * var(--u));
+  right: calc(12 * var(--u));
+  bottom: calc(89 * var(--u));
+  border-radius: calc(10 * var(--u));
+  background: #2c2c2e;
+  padding: calc(12 * var(--u));
+  font-size: calc(8.5 * var(--u));
+  line-height: 1.2;
+  overflow: hidden;
 }
 
 .walkie-top {
   display: flex;
   justify-content: space-between;
-  color: #898989;
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  gap: calc(6 * var(--u));
+  white-space: nowrap;
 }
 
-.walkie-body {
+.walkie-top .arrow {
+  flex: 0 0 auto;
+}
+
+.walkie-screen .name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: calc(58 * var(--u));
+}
+
+.walkie-foot {
+  position: absolute;
+  left: calc(12 * var(--u));
+  bottom: calc(12 * var(--u));
+}
+
+.walkie-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(12 * var(--u));
+  height: calc(65 * var(--u));
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 18px 0 14px;
+  gap: calc(12 * var(--u));
+}
+
+.walkie-grille {
+  position: relative;
+  width: calc(60 * var(--u));
+  height: calc(60 * var(--u));
+  background: url("grille.svg") center / contain no-repeat;
+}
+
+.walkie-led {
+  position: absolute;
+  top: calc(1 * var(--u));
+  left: calc(1 * var(--u));
+  width: calc(11 * var(--u));
+  height: calc(11 * var(--u));
+  border-radius: 50%;
+  background: #d71921;
+}
+
+.walkie-led.off {
+  background: #2c2c2e;
 }
 
 .talk {
-  width: 72px;
-  height: 72px;
+  width: calc(60 * var(--u));
+  height: calc(60 * var(--u));
+  padding: 0;
   border: 0;
   border-radius: 50%;
-  background: #f5f5f5;
-  color: #000000;
+  background: #ffffff;
+  color: transparent;
   font: inherit;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   cursor: pointer;
   touch-action: none;
 }
 
-.talk:active,
 .talk.recording {
-  background: #e30613;
-  color: #ffffff;
+  background: #d71921;
 }
 
-.walkie-foot {
-  color: #898989;
-  font-size: 10px;
-  text-align: center;
+.talk:focus-visible {
+  outline: 2px solid #ffd600;
+  outline-offset: 4px;
 }
 
 .clip {
@@ -361,5 +472,17 @@
 
   .snake-wrap {
     gap: 18px;
+  }
+
+  .caffeine.pill {
+    max-width: 100%;
+  }
+
+  .walkie-widget {
+    --u: 1.6px;
+  }
+
+  .walkie-stage {
+    min-height: 300px;
   }
 }
