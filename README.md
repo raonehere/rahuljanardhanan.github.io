@@ -4,13 +4,16 @@ The site root is a short personal page. The portfolio lives at `/portfolio/`.
 
 ## Edit the landing page
 
-Open `content/landing.md` and change the title, intro, email, or social links. Then rebuild:
+The home page is hand-written in `index.html`, with its styles in `site.css` and images in `assets/home/`. The design follows the Figma frame (a 1210px frame shown at half size), so sizes in `site.css` are ratios of the 605px column.
 
-```bash
-python3 tools/build_pages.py
-```
+`index.html` is no longer generated from `content/landing.md`. `tools/build_pages.py` leaves it alone, so a Notion sync cannot overwrite it.
 
-The intro line is based on the portfolio wording Design, Animation, Video, and Photo.
+## Work and case studies
+
+`work/index.html` lists apps, motion and client work. Case studies live in `work/<slug>/index.html` and share `site.css`.
+
+- `work/glyph-lab/` — Glyph Lab
+- `work/ksrtc-bus-tracker/` — KSRTC Live
 
 ## Landing preview at /demo/
 

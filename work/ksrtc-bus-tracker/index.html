@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KSRTC Live — Rahul Janardhanan</title>
+  <meta name="description" content="An unofficial live map of Kerala's KSRTC buses, built on the state's own bus feed.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="KSRTC Live — Rahul Janardhanan">
+  <meta property="og:description" content="An unofficial live map of Kerala’s KSRTC buses, built on the Chalo bus feed.">
+  <meta property="og:url" content="https://rahuljanardhanan.com/work/ksrtc-bus-tracker/">
+  <meta property="og:image" content="https://rahuljanardhanan.com/assets/work/ksrtc-map.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://rahuljanardhanan.com/work/ksrtc-bus-tracker/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../site.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main" class="page">
+    <a class="page-back" href="../">← All work</a>
+
+    <header class="study-head">
+      <p class="kicker">Web app · Personal</p>
+      <h1 class="study-title">KSRTC Live</h1>
+      <p class="lede">A live map of Kerala’s KSRTC buses. You open it, see where the buses are around you, and find the one heading your way.</p>
+      <ul class="meta">
+        <li><strong>Role</strong>Design and build</li>
+        <li><strong>Platform</strong>Web, works on phones</li>
+        <li><strong>Status</strong>Live</li>
+      </ul>
+    </header>
+
+    <figure class="study-figure">
+      <img src="../../assets/work/ksrtc-map.png" alt="Dark map of Kerala showing two buses with next stop and ETA cards" width="1440" height="900">
+      <figcaption>Buses around Aluva with their next stop and ETA.</figcaption>
+    </figure>
+
+    <div class="study-body">
+      <h2>The problem</h2>
+      <p>KSRTC buses in Kerala are tracked, but the live positions are not easy to read at a glance. I wanted a map that answers one question quickly: which bus is near me, and where is it going?</p>
+
+      <h2>What it does</h2>
+      <ul>
+        <li><strong>Live map</strong> — buses appear where they are, with a small label card showing the next stop and an ETA.</li>
+        <li><strong>Search</strong> — search by bus, route, stop or place, and jump the map there.</li>
+        <li><strong>Bus detail</strong> — open a bus to see its route, next stops and the last time the feed heard from it.</li>
+        <li><strong>Bus stands</strong> — the map shows the stands, so you can tell where a bus will stop.</li>
+        <li><strong>Dark by default</strong> — the map is built dark so it is readable outdoors at night and does not glare on a phone.</li>
+      </ul>
+
+      <h2>How it works</h2>
+      <p>The positions come from the live Kerala bus feed that the Chalo bus app reads from. A small serverless function caches the feed and hands it to the page, so many visitors do not each hit the source. Duplicate reports are dropped by the feed's own stream id, and a position only appears when the feed reports one.</p>
+      <p>The page is a static site with a map library and one small API route, hosted on Vercel. No simulated buses, no made-up speeds, and no fills where the data is missing.</p>
+      <p>It is an unofficial project and says so on the page. It is not run by KSRTC.</p>
+    </div>
+
+    <div class="figure-pair">
+      <figure>
+        <img src="../../assets/work/ksrtc-phone.png" alt="KSRTC Live on a phone" width="390" height="844" loading="lazy">
+        <figcaption>On a phone: the map fills the screen, details slide up.</figcaption>
+      </figure>
+      <figure>
+        <img src="../../assets/work/ksrtc-search.png" alt="Search screen with bus and place results" width="1440" height="900" loading="lazy">
+        <figcaption>Search for a bus, route, stop or place.</figcaption>
+      </figure>
+    </div>
+
+    <div class="study-body">
+      <a class="cta" href="https://ksrtc-kerala-tracker.vercel.app" target="_blank" rel="noopener noreferrer">Open KSRTC Live</a>
+    </div>
+
+    <nav class="study-foot" aria-label="More">
+      <a href="../">← All work</a>
+      <a href="../../work/glyph-lab/">Glyph Lab case study</a>
+    </nav>
+  </main>
+</body>
+</html>

@@ -691,78 +691,9 @@ def featured_html(featured):
 """
 
 
-def write_landing():
-    # Copy lives in content/landing.md so it is easy to edit.
-    fields, featured, shortcuts = landing_fields()
-    email = fields["email"]
-    blog = fields.get("blog", "").strip()
-    photography = fields.get("photography", "").strip()
-
-    nav = ['<a href="portfolio/">Portfolio</a>']
-    if photography:
-        nav.append(f'<a href="{esc(photography)}">Photography</a>')
-    if blog:
-        nav.append(f'<a href="{esc(blog)}">Blog</a>')
-    nav_html = "\n        ".join(nav)
-
-    if shortcuts:
-        pills = "\n          ".join(
-            f'<a href="{esc(href)}"{link_target(href)}>{esc(label)}</a>'
-            for label, href in shortcuts
-        )
-        shortcuts_html = f"""      <nav class="landing-shortcuts" aria-label="Shortcuts">
-          {pills}
-      </nav>
-"""
-    else:
-        shortcuts_html = ""
-
-    featured_block = featured_html(featured)
-    if featured_block:
-        featured_block = "".join(
-            "    " + line for line in featured_block.splitlines(keepends=True)
-        )
-    doc = f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{esc(fields["title"])}</title>
-  <meta name="description" content="{esc(fields["intro"])}">
-  <meta name="theme-color" content="#000000">
-  <link rel="canonical" href="{SITE}/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body class="landing" id="top">
-  <a class="skip" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="brand" href="#top">{esc(fields["title"])}</a>
-      <nav class="header-nav" aria-label="Main">
-        {nav_html}
-      </nav>
-    </div>
-  </header>
-
-  <main id="main" class="landing-wrap">
-    <div class="shell landing-main">
-      <h1>{esc(fields["title"])}</h1>
-      <p class="landing-intro">{esc(fields["intro"])}</p>
-{shortcuts_html}{featured_block}      <ul class="landing-social">
-        <li><a href="mailto:{esc(email)}" aria-label="Email">{ICON_MAIL}</a></li>
-        <li><a href="{esc(fields["instagram"])}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">{ICON_INSTAGRAM}</a></li>
-        <li><a href="{esc(fields["x"])}" target="_blank" rel="noopener noreferrer" aria-label="X">{ICON_X}</a></li>
-      </ul>
-    </div>
-  </main>
-</body>
-</html>
-"""
-    (ROOT / "index.html").write_text(doc, encoding="utf-8")
+# The home page (repo root index.html) is hand-written, like portfolio/index.html.
+# It is no longer generated from content/landing.md, so a Notion sync cannot
+# overwrite it.
 
 
 def visible_text(doc):
@@ -805,7 +736,6 @@ def main():
         redirect.parent.mkdir(parents=True, exist_ok=True)
         redirect.write_text(redirect_html(page["slug"]), encoding="utf-8")
         written.append(page["slug"])
-    write_landing()
     print(f"wrote {len(written)} pages")
     if problems:
         print("PROBLEMS")
