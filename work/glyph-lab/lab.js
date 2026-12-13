@@ -23,7 +23,7 @@
       board.appendChild(cell);
     }
 
-    var snake, dir, nextDir, food, timer, score, alive, started;
+    var snake, dir, nextDir, food, timer, score, alive;
     var best = Number(window.localStorage.getItem("glyph-lab-snake-best") || 0);
     bestEl.textContent = best;
 
@@ -105,20 +105,29 @@
     function start() {
       reset();
       window.clearInterval(timer);
-      timer = window.setInterval(step, 135);
-      statusEl.textContent = "Playing";
+      timer = null;
+      statusEl.textContent = "Press an arrow to move";
       startBtn.textContent = "Restart";
       board.focus();
     }
 
+    function begin() {
+      if (timer || !alive) return;
+      timer = window.setInterval(step, 135);
+      statusEl.textContent = "Playing";
+    }
+
     function turn(direction) {
-      if (!started) {
-        started = true;
+      if (!alive) {
         start();
+        return;
       }
-      if (!alive) return;
-      if (direction + nextDir === 0) return;
+      if (direction + dir === 0) {
+        if (!timer) statusEl.textContent = "That way is your tail. Try another arrow.";
+        return;
+      }
       nextDir = direction;
+      begin();
     }
 
     board.tabIndex = 0;
@@ -143,13 +152,11 @@
     }
 
     startBtn.addEventListener("click", function () {
-      started = true;
       start();
     });
 
     reset();
-    started = false;
-    statusEl.textContent = "Press start or an arrow key";
+    statusEl.textContent = "Press start, then an arrow key";
   }
 
   /* ----------------------------------------------------------- Caffeinate */
