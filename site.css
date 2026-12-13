@@ -171,11 +171,11 @@ a.card:focus-visible {
 .thumb {
   position: absolute;
   left: calc(35 / 1144 * 100%);
-  top: calc(35 / 1144 * 100%);
+  top: 6.679%;
   width: calc(454 / 1144 * 100%);
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  background: #000000;
+  background: #161616;
 }
 
 .thumb img {
