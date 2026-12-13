@@ -17,6 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="lab.css">
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -64,6 +65,74 @@
       </ul>
     </div>
 
+    <section class="lab" aria-labelledby="lab-title">
+      <h2 id="lab-title">Try it here</h2>
+      <p class="lab-intro">Three pieces from the app, rebuilt to run in this page. They work the same way as the widgets do: the snake runs on a small LED grid, Caffeinate asks the browser to keep the screen awake, and Walkie Talkie records a memo. Nothing is uploaded and no account is needed.</p>
+
+      <div class="lab-grid">
+        <article class="lab-card lab-wide">
+          <h3>Glyph Snake</h3>
+          <p>The real toy is played on the Glyph Matrix with the volume buttons. Here the board is the LEDs and the arrow keys or the buttons steer it. Eat the yellow dot, avoid the walls and yourself.</p>
+          <div class="snake-wrap">
+            <div id="snake-board" class="matrix" role="application" aria-label="Glyph Snake board. Use the arrow keys to steer."></div>
+            <div class="snake-side">
+              <p class="snake-score">Score <b id="snake-score">0</b><br><span>Best <b id="snake-best">0</b></span></p>
+              <button class="btn btn-primary" id="snake-start" type="button">Start</button>
+              <div class="dpad" aria-label="Steer">
+                <button class="up" type="button" data-dir="-21" aria-label="Up">↑</button>
+                <button class="left" type="button" data-dir="-1" aria-label="Left">←</button>
+                <button class="down" type="button" data-dir="21" aria-label="Down">↓</button>
+                <button class="right" type="button" data-dir="1" aria-label="Right">→</button>
+              </div>
+              <p class="lab-status" id="snake-status" role="status"></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="lab-card">
+          <h3>Caffeinate</h3>
+          <p>The widget keeps the screen on for a set time, as a round 1×1 or pill-shaped 2×1. This one uses the browser's screen wake lock, so the timer is real.</p>
+          <div class="caffeine-stage">
+            <div id="caffeine" class="caffeine circle idle">
+              <span class="time" id="caffeine-time">1:00</span>
+              <span class="label">caffeinate</span>
+            </div>
+          </div>
+          <div class="caffeine-controls">
+            <span class="seg" aria-label="Shape">
+              <button type="button" data-shape="circle" aria-pressed="true">1×1</button>
+              <button type="button" data-shape="pill" aria-pressed="false">2×1</button>
+            </span>
+            <span class="seg" aria-label="Length">
+              <button type="button" data-minutes="1" aria-pressed="true">1 min</button>
+              <button type="button" data-minutes="5" aria-pressed="false">5 min</button>
+              <button type="button" data-minutes="15" aria-pressed="false">15 min</button>
+            </span>
+            <button class="btn" id="caffeine-toggle" type="button" data-minutes="1">Caffeinate</button>
+          </div>
+          <p class="lab-status" id="caffeine-status" role="status">Off</p>
+        </article>
+
+        <article class="lab-card">
+          <h3>Walkie Talkie</h3>
+          <p>The widget sends short voice memos to friends from the home screen. In the browser it records one and keeps it in this tab, so you can hear how a memo sounds.</p>
+          <div class="walkie-stage">
+            <div class="walkie-widget">
+              <div class="walkie-top"><span>Rahul</span><span>Friend</span></div>
+              <div class="walkie-body">
+                <button class="talk" id="talk" type="button" aria-pressed="false" aria-label="Hold to record a memo">Hold</button>
+              </div>
+              <div class="walkie-foot">standby</div>
+            </div>
+          </div>
+          <div id="talk-clips" aria-live="polite">
+            <p class="clip-empty">No memos yet.</p>
+          </div>
+          <p class="lab-status" id="talk-status" role="status">Press and hold to record</p>
+        </article>
+      </div>
+    </section>
+
 
     <div class="study-body">
       <h2>Battery and privacy</h2>
@@ -80,5 +149,6 @@
       <a href="../../walkie/connect/">Walkie Talkie page</a>
     </nav>
   </main>
+  <script src="lab.js"></script>
 </body>
 </html>
