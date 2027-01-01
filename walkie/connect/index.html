@@ -120,12 +120,18 @@
         const channelId = urlParams.get('channel_id');
         const peerUsername = urlParams.get('peer_username');
         const peerDeviceId = urlParams.get('peer_device_id');
+        const inviteToken = urlParams.get('invite_token');
 
         const btnOpen = document.getElementById('btn-open');
 
         let appLink = 'glyphlab://walkie/connect';
-        if (channelId && peerUsername && peerDeviceId) {
-            appLink += `?channel_id=${encodeURIComponent(channelId)}&peer_username=${encodeURIComponent(peerUsername)}&peer_device_id=${encodeURIComponent(peerDeviceId)}`;
+        if (channelId && peerUsername) {
+            const params = new URLSearchParams();
+            params.set('channel_id', channelId);
+            params.set('peer_username', peerUsername);
+            if (peerDeviceId) params.set('peer_device_id', peerDeviceId);
+            if (inviteToken) params.set('invite_token', inviteToken);
+            appLink += `?${params.toString()}`;
         }
 
         btnOpen.href = appLink;
